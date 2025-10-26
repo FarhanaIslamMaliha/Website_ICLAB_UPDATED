@@ -1,29 +1,122 @@
 import React from 'react'
-import Container from './Container'
-import Flex from './Flex'
-import Button from './Button'
-import BannerImg from "../assets/banner.png"
-
+import Slider from "react-slick";
+import BannerImg from "../assets/HAT.png"
+import BannerImg1 from "../assets/banner1.jpg"
+import BannerImg2 from "../assets/banner2.jpg"
+import { MdKeyboardArrowRight } from "react-icons/md";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 const Banner = () => {
-  return (
-   <>
-        <Container>
-            <Flex className= "items-center">
-              <div className='pt-32'>
-                
-                <h1 className='w-[680px] text-[70px] font-bold text-[#313131]'>We Are Ready To Make Your New Life Happier.</h1>
-                <p className='text-xl leading-9 w-[627px] pt-[30px] pb-10'>We work with several leading insurance companies to secure insurance coverages tailored to meet your needs.</p>
-             
-                <Button>Get a consultation</Button>
-              </div>
-              <div className='absolute right-0 pt-[44px]'>
-                <img src={BannerImg} alt="" />
-              </div>
-            </Flex>
-        </Container>
+
+  var settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 2000,
+    responsive: [
+      {
+        breakpoint: 1170,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          infinite: true,
+          dots: true,
+          autoplay: true,
+          autoplaySpeed: 2000,
+        }
+      },
+      {
+        breakpoint:  992,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          infinite: true,
+          dots: true,
+          autoplay: true,
+          autoplaySpeed: 2000,
+        }
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          initialSlide: 2,
+          autoplay: true,
+          autoplaySpeed: 2000,
+        }
+      },
+      {
+        breakpoint: 640,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          autoplay: true,
+          autoplaySpeed: 2000,
+        }
+      },
+      {
+        breakpoint: 427,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          autoplay: true,
+          autoplaySpeed: 2000,
+          
+        }
+      },
+    ],
+    appendDots: dots => (
+      <div
         
-   </>
+      >
+        <ul style={{ margin: "0px" }}> {dots} </ul>
+      </div>
+    ),
+    customPaging: () => (
+      <div
+       className='w-3 h-3 rounded-full'
+      >
+        
+      </div>
+    )
+  
+  };
+  return (
+    <>
+<div className='container mx-auto'>
+  <div className='Banner'>
+        <h1>Welcome to the Interactive Computing Lab at Stevens </h1>
+      
+    </div>
+
+      <div className="w-full img-width overflow-hidden object-cover">
+                 <Slider {...settings}>
+                      <div>
+                          <img src={BannerImg} alt="" />
+                      </div>
+                      <div>
+                          <img src={BannerImg} alt="" />
+                      </div>
+                      <div>
+                          <img src={BannerImg} alt="" />
+                      </div>
+                      
+                    
+                  </Slider>
+
+      </div>
+
+</div>
+    
+    
+    
+    </>
+    
   )
 }
 
